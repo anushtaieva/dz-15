@@ -1,0 +1,714 @@
+/* свойства для блока first-screen */
+.first-screen{
+    display: flex;
+    width: 100%;
+    height: 75vh;
+    background-image: url(./image/first-page/bg.jpg);
+    background-position: center;
+/* расстягивает изображение на весь экран */
+    background-size: cover;
+    position: relative;
+/* чтобы не появлялся скрол */
+    overflow: hidden;
+    justify-content: center;
+
+}
+html, body {
+/* чтобы не было полей (они появляются из-за скрола) */
+  margin: 0;
+  padding: 0;
+  width: 100%;
+/* убираем сам бегунок скролла */
+  overflow-x: hidden;
+}
+.header{
+    margin-top: 1%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 60%;
+    height: min(10%, 1200px);
+}
+.man{
+    position: absolute;
+    bottom: -10px;
+    left: 55%;
+    height: 80%;
+}
+.man img{
+    display: block;
+    height: 100%;
+}
+.first{
+    display: flex;
+    /* background-color: pink; */
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.logo{
+    display: flex;
+    width: min(15%, 1200px);
+    min-width: 0;
+    align-items: center;
+}
+.logo p{
+    margin: 0;
+    padding: 0;
+    font-family: "Arial", sans-serif; /* или похожий гротеск */
+    font-weight: 700;                 /* жирный */
+    font-size: clamp(20px, 3vw, 60px);
+    color: #E6E6E6;                 /* светло-серый цвет текста */
+    letter-spacing: 0.4rem;              /* немного увеличенный межбуквенный интервал */
+    text-transform: uppercase;        /* все буквы заглавные */
+    letter-spacing: -0.1rem;
+}
+.text{
+    display: flex;
+    align-items: center;
+}
+.text p{
+    margin: 0;
+    padding: 0;
+    font-family: "Arial", sans-serif;
+    font-weight: 400;
+    font-size: 0.8rem;
+    min-width: 200px;
+    line-height: 1; /* как на изображении */
+    color: #666666; /* или #5A5A5A — зависит от фона */
+    text-transform: lowercase; /* чтобы всё оставалось строчными */
+    letter-spacing: normal;
+}
+.text::before{
+    content: "";
+    top: 50%;
+    height: 2rem;
+    width: 0.125rem;
+    border-radius: 0.125rem;
+    background: rgb(63, 167, 247);
+    margin: 1rem;
+}
+
+.social, .phone{
+    display: flex;
+    width: min(15%, 1200px);
+    max-height: 100%;
+    min-width: 0;
+    align-items: center;
+}
+
+.social img{
+    display: flex;
+    height: 2.5rem;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    margin: 0.7rem;
+    margin-top: 0;
+}
+.action{
+    display: flex;
+    width: min(15%, 1200px);
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+
+}
+.phone{
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column; /* элементы один под другим */
+    margin-right: 3%;
+}
+.nomer{
+    margin: 0;
+    display: inline-flex;        /* ставим flex, чтобы текст и псевдоэлемент в ряд */
+    align-items: center;         /* выравниваем по вертикали */
+    gap: 8px;
+    margin-bottom: 0.2rem;
+}
+.pochta{
+    margin: 0;
+    display: inline-flex;        /* ставим flex, чтобы текст и псевдоэлемент в ряд */
+    align-items: center;         /* выравниваем по вертикали */
+    gap: 8px; 
+}
+
+.nomer p{
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+    font-size: 1.2rem;
+    white-space: nowrap
+}
+.pochta p{
+    margin: 0;
+    padding: 0;
+    font-size: 0.7rem;
+    font-family: "Arial", sans-serif;
+    white-space: nowrap
+}
+.nomer::before{
+  content: "";
+  display: inline-block;       /* нужно для размера */
+  width: 1rem;
+  height: 1rem;
+  background-image: url(./image/miniphone.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.pochta::before{
+  content: "";
+  display: inline-block;       /* нужно для размера */
+  width: 1rem;
+  height: 1rem;
+  background-image: url(./image/miniemail.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+input[value="Заказать звонок"]{
+    display: flex;
+    margin: 5% 0 5% 15%;
+    padding: 6%;
+    width: 90%;
+    height: 90%;
+    border: 0px;
+    border-radius: 8px;
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: white;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
+    background: linear-gradient(90deg, #f8b26a, #f28c38);
+}
+input[type="button"]:hover{
+    background: linear-gradient(90deg, #f8b16ab7, #f28c38b9);
+}
+
+.navigation{
+    display: flex;
+    width: 100%;
+    /* background-color: greenyellow; */
+    flex-wrap: wrap;
+}
+.navigation ul{
+    width: 100%;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+}
+.navigation li a{
+    text-decoration: none;
+    color: black;
+    text-transform: uppercase;
+    font-family: 'Arial', sans-serif; /* шрифт */
+    font-size: 0.8rem; /* размер текста */
+    font-weight: 500; /* толщину шрифта можно менять */
+}
+.navigation li a:hover{
+    color: rgba(0, 0, 0, 0.43);
+}
+.main-block{
+  display: flex;
+  margin-top: 8%;
+  justify-content: flex-start; /* элементы внутри прижаты к левому краю */
+  align-self: flex-start;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.first-text span{
+  font-family: 'Montserrat', 'Poppins', 'Nunito Sans', sans-serif;
+  font-weight: 800; /* плотный жирный */
+  font-size: 1.8rem;  /* подгони под размер */
+  color: #333333;   /* тёмно-серый, а не чисто чёрный */
+  letter-spacing: -1px;
+}
+.second-text{
+    margin-top: 5%;
+}
+.second-text span{
+    font-family: 'Arial', sans-serif;
+}
+.second-text span:last-child{
+    font-weight: 800;
+
+}
+input[name="button2"]{
+    display: flex;
+    margin: 5% 0 0 0;
+    width: 40%;
+    padding: 2%;
+    border: 0px;
+    border-radius: 5px;
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    font-weight: 300;
+    color: white;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
+    background: linear-gradient(90deg, #87AFF1, #6C80CB);
+}
+input[name="button2"]:hover{
+    background: linear-gradient(90deg, #87b0f1b3, #6c81cba9);
+}
+
+.select-documents{
+    display: flex;
+    width: 100%;
+    align-items: center;
+    flex-direction: column;
+}
+.select-documents span{
+  font-family: 'Montserrat', 'Poppins', 'Nunito Sans', sans-serif;
+  font-weight: 800; /* плотный жирный */
+  font-size: 2.7rem;  /* подгони под размер */
+  color: #333333;   /* тёмно-серый, а не чисто чёрный */
+  letter-spacing: -1px;
+  margin-top: 3%;
+}
+
+.table{
+  display: flex;
+  flex-wrap: wrap; /* разрешаем перенос строк */
+  gap: 3%;
+  width: 70%;
+  margin: 3% 10% 3% 10%;
+  justify-content: center;
+}
+.table div{
+  flex: 0 0 calc(20% - 5px); /* ровно 4 в ряд */
+  aspect-ratio: 1.4 / 1;
+  margin-bottom: 3%;
+  box-sizing: border-box;
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+
+}
+.cell{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1%;
+}
+.cell span{
+  font-family: 'Roboto', 'Open Sans', Arial, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #333333;
+  margin: 5% 20% 5% 20%;
+  line-height: 1.2;     /* расстояние между строками */
+  letter-spacing: 0.001em;
+
+}
+.table img{
+    margin-top: 5%;
+}
+
+.advantages{
+    display: flex;
+    width: 100%;
+    background-color: #F6F6F6;
+    justify-content: space-around;
+    align-items: center;
+}
+.fiture{
+    display: flex;
+    width: 60%;
+    justify-content: space-between;
+}
+.fiture1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 20%;
+    text-align: center;
+    margin: 5% 0 5% 0;
+}
+.advantages img{
+    width: 6em;
+    margin-bottom: 5%;
+}
+.advantages_header{
+    margin-bottom: 1rem;
+}
+.advantages_header span{
+    text-align: center;
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+}
+.advantage_text span{
+    text-align: center;
+    font-family: 'Roboto', 'Open Sans', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.educational_programs{
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 3%;    
+}
+
+.educational_programs span{
+    font-family: 'Montserrat', 'Poppins', 'Nunito Sans', sans-serif;
+    font-weight: 800; /* плотный жирный */
+    font-size: 2.7rem;  /* подгони под размер */
+    color: #333333;   /* тёмно-серый, а не чисто чёрный */
+    letter-spacing: -1px;
+    margin: 3%;
+}
+
+.programs{
+    display: flex;
+    width: 60%;
+    justify-content: space-between;
+
+}
+.programs span{
+    text-align: center;
+    font-family: 'Roboto', 'Open Sans', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.program{
+    width: 23%;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+    justify-content: center;
+    align-items: center;
+}
+.program img{
+    width: 80%;
+    margin: 10%;
+}
+.program_header{
+    text-align: center;
+    margin: 0 10% 0 10%;
+}
+.program_header span{
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01rem;
+}
+.program_status{
+    text-align: center;
+}
+.program_status span{
+  font-size: 0.9rem;
+  color: #39a700; /* зелёный */
+  margin-bottom: 12px;
+  margin: 1%;
+  letter-spacing: 0.01rem;
+}
+.program_status::before{
+  content: "\2713";
+  display: inline-block;       /* нужно для размера */
+  width: 1rem;
+  height: 1rem;
+  color: #39a700;
+}
+.program_price{
+    text-align: center;
+    margin: 5%;
+}
+.program_price span{
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.dots{
+    display: flex;
+    width: 7%;
+    justify-content: space-between;
+    margin-top: 2%;
+    align-items: center;
+}
+input[type="radio"]{
+    appearance: none;
+    background-color: #bebebe;
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    border: none;
+}
+input[type="radio"]:checked{
+    background-color: white;
+    width: 1.5em;
+    height: 1.5em;
+    border: 3px solid lightblue;
+}
+.examples{
+    display: flex;
+    width: 100%;
+    background-color: #F6F6F6;
+    align-items: center;
+    flex-direction: column;
+}
+.examples span{
+    font-family: 'Montserrat', 'Poppins', 'Nunito Sans', sans-serif;
+    font-weight: 800; /* плотный жирный */
+    font-size: 2.7rem;  /* подгони под размер */
+    color: #333333;   /* тёмно-серый, а не чисто чёрный */
+    letter-spacing: -1px;
+    margin: 3% 0 0 0;
+}
+.examples_elements{
+    display: flex;
+    justify-content: space-between;
+    width: 60%;
+    align-items: center;
+    margin: 3%;
+}
+.examples img{
+    width: 80%;
+}
+.arrow_left{
+    margin-right: 3%;
+}
+
+.news_and_sales{
+    display: flex;
+    width: 100%;
+    align-items: center;
+    flex-direction: column;
+}
+.news_and_sales a{
+    font-family: 'Montserrat', 'Poppins', 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    font-size: 2.7rem;
+    color: #333333;
+    letter-spacing: -1px;
+    margin: 3%;
+}
+ .news_and_sales_content{
+    display: flex;
+    justify-content: space-between;
+    align-self: center;
+    gap: 3%;
+    width: 60%;
+}
+.akciya{
+    background-image: url(./image/sixth_page/1141.png);
+    background-size: contain;
+    background-position: right top;
+    background-color: #F6F6F6;
+    background-repeat: no-repeat;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 3%;
+}
+.akciya_img{
+    width: 40%;
+    max-width: 7% 0 0 0;
+}
+
+.akciya_all_text{
+    width: 50%;
+    margin: 5% 0 0 7%;
+}
+.akciya_header{
+  font-family: "Inter", sans-serif;
+  color: #1a1a1a; 
+  line-height: 1.4;
+  font-size: 1.1rem;    
+  font-weight: 700;   
+  margin: 0 0 12px 0;
+}
+.acent{
+  font-family: "Inter", sans-serif;
+  color: #1a1a1a;  
+  line-height: 1.4;
+  color: #7aa9ff; 
+  font-weight: 500;
+}
+.akciya_text{
+  font-family: "Inter", sans-serif;
+  color: #1a1a1a; 
+  line-height: 1.4;
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 0;
+}
+.news{
+    display: flex;
+    flex-direction: row;
+}
+.new{
+    display: flex;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+    flex-direction: column;
+    width: 50%;
+    margin: 3%;
+    padding: 2%;
+}
+.new img{
+    width: 90%;
+    margin: 5%;
+}
+.news_data{
+  font-family: "Inter", sans-serif;
+  color: #7f7e7e; 
+  line-height: 1;
+  font-size: 0.8rem;
+  margin: 3% 0 3% 5%;
+}
+.news_header{
+  font-family: "Inter", sans-serif;
+  line-height: 1.2;
+  font-size: 1rem;
+  margin: 3% 0 3% 5%;
+  font-weight: 600;
+}
+.news_text{
+  font-family: "Inter", sans-serif;
+  line-height: 1;
+  font-size: 1rem;
+  margin: 3% 0 3% 5%;
+  max-width: 90%;
+}
+input[value="ВСЕ НОВОСТИ"]{
+    display: block;
+    text-align: center;
+    margin: 40px auto 0;
+    padding: 15px 60px;
+    border: 1px solid #4a90e2;
+    color: #4a90e2;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    background-color: white;
+    margin-bottom: 3%;
+}
+
+.footer{
+    background-color: #333333;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.footer_content{
+    width: 60%;
+    display: flex;
+    margin-top: 3%;
+    justify-content: space-between;
+    gap: 4rem;
+}
+.column_header span{
+    font-family: "Inter", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.column_header{
+    display: flex;
+    margin-bottom: 2.5rem;
+}
+.column{
+    max-width: 33%;;
+}
+.column ul{
+    list-style: none;
+    padding-left: 0;
+}
+.column li{
+    font-family: "Inter", sans-serif;
+    display: block;
+    color: #d7d7d7;
+    font-size: 0.7rem;        /* 16px */
+    margin-bottom: 0.625rem; /* 10px */
+    text-decoration: none;
+    line-height: 1.1;
+}
+.column_social_networks, .column_telephone_email{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+}
+.column_social_networks span, .column_telephone_email span{
+    font-family: "Inter", sans-serif;
+    display: inline-flex;
+    align-items: center;
+    color: #d7d7d7;
+    font-size: 1.2rem;
+    margin-bottom: 1.3rem;
+    text-decoration: none;
+    line-height: 1.1;
+}
+.column_social_networks span::before, .column_telephone_email span::before{
+  content: "";
+  display: inline-block;       /* нужно для размера */
+  width: 1.3rem;
+  height: 1.3rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-right: 0.8rem;
+}
+.column_social_networks span:first-child::before{
+  background-image: url(./image/senenth_page/footer_telegram.png);
+}
+.column_social_networks span:last-child::before{
+  background-image: url(./image/senenth_page/footer_whatsapp.png);
+}
+.column_social_networks span:nth-child(2)::before{
+  background-image: url(./image/senenth_page/footer_viber.png);
+}
+.column_telephone_email span:first-child::before{
+    background-image: url(./image/senenth_page/footer_call.png);
+}
+.column_telephone_email span:last-child::before{
+    background-image: url(./image/senenth_page/footer_mail.png);
+}
+
+input[value="Обратный звонок"]{
+    background: linear-gradient(90deg, #F6C270, #F6A15A);
+    color: #ffffff;
+    padding: 1rem 4rem;
+    font-size: 16px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.column_letters{
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #4a4a4a;       /* светло-серый текст */
+    padding-top: 20px;
+    display: inline-block;
+    font-family: "Inter", sans-serif;
+}
+.footer_line{
+    width: 100%;
+    height: 0.1rem;
+    background-color: #595959;
+    margin: 3% 0 1% 0;
+}
+.footer_copyright span{
+    font-family: "Inter", sans-serif;
+    display: inline-flex;
+    align-items: center;
+    color: #595959;
+    font-size: 0.9rem;
+    margin-bottom: 1.3rem;
+    text-decoration: none;
+    line-height: 1.1;
+}
